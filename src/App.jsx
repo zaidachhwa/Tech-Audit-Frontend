@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import PwaUpdatePrompt from './components/shared/PwaUpdatePrompt';
@@ -5,79 +6,78 @@ import PwaUpdatePrompt from './components/shared/PwaUpdatePrompt';
 /* AUTH / SHARED */
 import ProtectedRoute from './components/auth/ProtectedRoute';
 import PublicOnlyRoute from './components/auth/PublicOnlyRoute';
-import Unauthorized from './components/auth/Unauthorized';
-import ForgotPassword from './components/auth/ForgotPassword';
-import PolicyPage from './pages/PolicyPage';
-import LandingPage from './pages/LandingPage';
+const Unauthorized = lazy(() => import('./components/auth/Unauthorized'));
+const ForgotPassword = lazy(() => import('./components/auth/ForgotPassword'));
+const PolicyPage = lazy(() => import('./pages/PolicyPage'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
 
 /* STUDENT */
-import Login from './pages/Login';
-import StudentSignup from './components/student/StudentSignup';
-import StudentLayout from './components/student/StudentLayout';
-import StudentDashboard from './components/student/StudentDashboard';
-import Projects from './components/student/Projects';
-import Reports from './components/student/Reports';
-import StudentProfile from './components/student/StudentProfile';
-import StudentAssignments from './components/student/StudentAssignments';
-import StudentAnnouncements from './components/student/StudentAnnouncements';
-import StudentAttendancePunch from './components/student/StudentAttendancePunch';
-import StudentOnlineExams from './components/student/StudentOnlineExams';
-import StudentExamResults from './components/student/StudentExamResults';
-import OnlineExamRunner from './components/student/OnlineExamRunner';
+const Login = lazy(() => import('./pages/Login'));
+const StudentSignup = lazy(() => import('./components/student/StudentSignup'));
+const StudentLayout = lazy(() => import('./components/student/StudentLayout'));
+const StudentDashboard = lazy(() => import('./components/student/StudentDashboard'));
+const Projects = lazy(() => import('./components/student/Projects'));
+const Reports = lazy(() => import('./components/student/Reports'));
+const StudentProfile = lazy(() => import('./components/student/StudentProfile'));
+const StudentAssignments = lazy(() => import('./components/student/StudentAssignments'));
+const StudentAnnouncements = lazy(() => import('./components/student/StudentAnnouncements'));
+const StudentAttendancePunch = lazy(() => import('./components/student/StudentAttendancePunch'));
+const StudentOnlineExams = lazy(() => import('./components/student/StudentOnlineExams'));
+const StudentExamResults = lazy(() => import('./components/student/StudentExamResults'));
+const OnlineExamRunner = lazy(() => import('./components/student/OnlineExamRunner'));
 
 /* ADMIN */
-
-import AdminLayout from './components/admin/AdminLayout';
-import AdminDashboard from './components/admin/AdminDashboard';
-import ProjectTracking from './components/admin/ProjectTracking';
-import AdminBatchDetail from './components/admin/AdminBatchDetail';
-import StudentProjectsView from './components/admin/StudentProjectsView';
-import AdminSyllabusManagement from './components/admin/AdminSyllabusManagement';
-import AllReports from './components/admin/AllReports';
-import AddReport2 from './components/admin/AddReport2';
-import TeacherPerformanceReports from './pages/TeacherPerformanceReports';
-import AdminPerformanceReports from './pages/AdminPerformanceReports';
-import Drafts from './components/admin/Drafts';
-import AdminStudents from './pages/AdminStudents';
-import AdminBatches from './pages/AdminBatches';
-import AdminTeachers from './pages/AdminTeachers';
-import TeacherProfileView from './components/admin/TeacherProfileView';
-import StudentProfileView from './components/admin/StudentProfileView';
-import AdminAnalytics from './pages/AdminAnalytics';
-import LectureSchedule from './pages/LectureSchedule';
-import ExamSchedule from './pages/ExamSchedule';
-import ExamResults from './pages/ExamResults';
-import Leaderboard from './pages/Leaderboard';
-import StudentExamReportPage from './pages/StudentExamReportPage';
-import AdminStudentAttendance from './components/admin/AdminStudentAttendance';
-import AdminInstituteSettings from './components/admin/AdminInstituteSettings';
-import AdminAnnouncements from './components/admin/AdminAnnouncements';
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminDashboard = lazy(() => import('./components/admin/AdminDashboard'));
+const ProjectTracking = lazy(() => import('./components/admin/ProjectTracking'));
+const AdminBatchDetail = lazy(() => import('./components/admin/AdminBatchDetail'));
+const StudentProjectsView = lazy(() => import('./components/admin/StudentProjectsView'));
+const AdminSyllabusManagement = lazy(() => import('./components/admin/AdminSyllabusManagement'));
+const AllReports = lazy(() => import('./components/admin/AllReports'));
+const AddReport2 = lazy(() => import('./components/admin/AddReport2'));
+const TeacherPerformanceReports = lazy(() => import('./pages/TeacherPerformanceReports'));
+const AdminPerformanceReports = lazy(() => import('./pages/AdminPerformanceReports'));
+const Drafts = lazy(() => import('./components/admin/Drafts'));
+const AdminStudents = lazy(() => import('./pages/AdminStudents'));
+const AdminBatches = lazy(() => import('./pages/AdminBatches'));
+const AdminTeachers = lazy(() => import('./pages/AdminTeachers'));
+const TeacherProfileView = lazy(() => import('./components/admin/TeacherProfileView'));
+const StudentProfileView = lazy(() => import('./components/admin/StudentProfileView'));
+const AdminAnalytics = lazy(() => import('./pages/AdminAnalytics'));
+const LectureSchedule = lazy(() => import('./pages/LectureSchedule'));
+const ExamSchedule = lazy(() => import('./pages/ExamSchedule'));
+const ExamResults = lazy(() => import('./pages/ExamResults'));
+const Leaderboard = lazy(() => import('./pages/Leaderboard'));
+const StudentExamReportPage = lazy(() => import('./pages/StudentExamReportPage'));
+const AdminStudentAttendance = lazy(() => import('./components/admin/AdminStudentAttendance'));
+const AdminInstituteSettings = lazy(() => import('./components/admin/AdminInstituteSettings'));
+const AdminAnnouncements = lazy(() => import('./components/admin/AdminAnnouncements'));
 
 /* TEACHER */
-
-import TeacherRegister from './components/teacher/TeacherRegister';
-import TeacherLayout from './components/teacher/TeacherLayout';
-import TeacherSyllabusDashboard from './components/teacher/TeacherSyllabusDashboard';
-import TeacherProfile from './components/teacher/TeacherProfile';
-import TeacherStudentProgress from './components/teacher/TeacherStudentProgress';
-import AssignTask from './components/teacher/AssignTask';
-import AssignProject from './components/teacher/AssignProject';
-import TeacherAttendance from './components/teacher/TeacherAttendance';
-import TeacherGrades from './components/teacher/TeacherGrades';
-import TeacherAnnouncements from './components/teacher/TeacherAnnouncements';
-import AssignSyllabus from './components/teacher/AssignSyllabus';
-import AssignSyllabusDetail from './components/teacher/AssignSyllabusDetail';
-import TeacherStudents from './pages/TeacherStudents';
-import TeacherStudentAttendance from './components/teacher/TeacherStudentAttendance';
+const TeacherRegister = lazy(() => import('./components/teacher/TeacherRegister'));
+const TeacherLayout = lazy(() => import('./components/teacher/TeacherLayout'));
+const TeacherSyllabusDashboard = lazy(() => import('./components/teacher/TeacherSyllabusDashboard'));
+const TeacherProfile = lazy(() => import('./components/teacher/TeacherProfile'));
+const TeacherStudentProgress = lazy(() => import('./components/teacher/TeacherStudentProgress'));
+const AssignTask = lazy(() => import('./components/teacher/AssignTask'));
+const AssignProject = lazy(() => import('./components/teacher/AssignProject'));
+const TeacherAttendance = lazy(() => import('./components/teacher/TeacherAttendance'));
+const TeacherGrades = lazy(() => import('./components/teacher/TeacherGrades'));
+const TeacherAnnouncements = lazy(() => import('./components/teacher/TeacherAnnouncements'));
+const AssignSyllabus = lazy(() => import('./components/teacher/AssignSyllabus'));
+const AssignSyllabusDetail = lazy(() => import('./components/teacher/AssignSyllabusDetail'));
+const TeacherStudents = lazy(() => import('./pages/TeacherStudents'));
+const TeacherStudentAttendance = lazy(() => import('./components/teacher/TeacherStudentAttendance'));
 
 /* LMS */
-import LMSManagement from './pages/LMSManagement';
-import StudentLMS from './pages/StudentLMS';
+const LMSManagement = lazy(() => import('./pages/LMSManagement'));
+const StudentLMS = lazy(() => import('./pages/StudentLMS'));
 
 export default function App() {
   return (
     <AuthProvider>
       <PwaUpdatePrompt />
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-slate-500">Loading...</div>}>
       <Routes>
         {/* ─── PUBLIC ─────────────────────────────────────────────────────── */}
         <Route path="/" element={<LandingPage />} />
@@ -207,6 +207,7 @@ export default function App() {
         {/* ─── FALLBACK ────────────────────────────────────────────────────── */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
+      </Suspense>
     </AuthProvider>
   );
 }

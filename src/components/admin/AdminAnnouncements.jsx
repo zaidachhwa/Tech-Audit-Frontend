@@ -29,14 +29,17 @@ export default function AdminAnnouncements() {
   const [form, setForm] = useState({ title: "", message: "", batch: "All Batches", priority: "info", targetAudience: "Students", targetTeacher: "" });
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
 
   // 1. FETCH ANNOUNCEMENTS FROM DATABASE
-  const fetchAnnouncements = async () => {
+  const fetchAnnouncements = async (targetPage = page) => {
+    const safePage = typeof targetPage === "number" ? targetPage : page;
     try {
       setFetching(true);
-      const res = await API.get("/announcement");
-      // Backend returns { announcements: [...] }
+      const res = await API.get(`/announcement?page=${safePage}&limit=20`);
       setAnnouncements(res.data.announcements || []);
+      setTotalPages(res.data.pagination?.totalPages || 1);
     } catch (err) {
       console.error("Fetch Error:", err);
       toast.error("Could not load announcements");
@@ -46,7 +49,10 @@ export default function AdminAnnouncements() {
   };
 
   useEffect(() => {
-    fetchAnnouncements();
+    fetchAnnouncements(page);
+  }, [page]);
+
+  useEffect(() => {
     // Fetch batches for the dropdown
     API.get("/batches/public")
       .then((r) => setBatches(r.data || []))
@@ -122,7 +128,7 @@ export default function AdminAnnouncements() {
           <p style={{ fontSize: 13, color: "#64748B", margin: 0 }}>Post notices and announcements to batches.</p>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <button style={{ ...S.primaryBtn, background: "#fff", color: "#2563EB", border: "1.5px solid #E2E8F0" }} onClick={fetchAnnouncements}>
+          <button style={{ ...S.primaryBtn, background: "#fff", color: "#2563EB", border: "1.5px solid #E2E8F0" }} onClick={() => fetchAnnouncements(page)}>
             <RefreshCw size={14} className={fetching ? "animate-spin" : ""} />
           </button>
           <button style={S.primaryBtn} onClick={() => setShowForm(true)}>
@@ -275,6 +281,27 @@ export default function AdminAnnouncements() {
               </div>
             );
           })}
+          {totalPages > 1 && (
+            <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 12, marginTop: 12 }}>
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                style={{ padding: "6px 12px", borderRadius: 8, border: "1px solid #E2E8F0", background: "#fff", cursor: page <= 1 ? "not-allowed" : "pointer", opacity: page <= 1 ? 0.5 : 1 }}
+              >
+                Previous
+              </button>
+              <span style={{ fontSize: 13, color: "#64748B" }}>Page {page} of {totalPages}</span>
+              <button
+                type="button"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                style={{ padding: "6px 12px", borderRadius: 8, border: "1px solid #E2E8F0", background: "#fff", cursor: page >= totalPages ? "not-allowed" : "pointer", opacity: page >= totalPages ? 0.5 : 1 }}
+              >
+                Next
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>

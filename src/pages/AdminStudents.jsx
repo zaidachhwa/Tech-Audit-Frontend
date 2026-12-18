@@ -1,5 +1,5 @@
 // src/pages/AdminStudents.jsx
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { fileToCleanCSV } from "../utils/excelToCSV";
 import { Link } from "react-router-dom";
 import { API } from "../api/axios";
@@ -30,6 +30,8 @@ export default function AdminStudents() {
   const [students, setStudents] = useState([]);
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const isCreatingRef = useRef(false);
   const [page, setPage] = useState(1);
   const [limit] = useState(20);
   const [total, setTotal] = useState(0);
@@ -200,8 +202,14 @@ export default function AdminStudents() {
   };
 
   useEffect(() => {
-    fetchStudents();
     fetchBatches();
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchStudents();
+    }, search ? 350 : 0);
+    return () => clearTimeout(timer);
   }, [page, search, batchFilter]);
 
   const fetchStudents = async () => {
@@ -323,6 +331,9 @@ export default function AdminStudents() {
 
   const createStudent = async (e) => {
     e.preventDefault();
+    if (isCreatingRef.current) return;
+    isCreatingRef.current = true;
+    setIsCreating(true);
     try {
       await API.post("/students/register", form);
       toast.success("Student created successfully");
@@ -331,6 +342,9 @@ export default function AdminStudents() {
       fetchStudents();
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to create student");
+    } finally {
+      isCreatingRef.current = false;
+      setIsCreating(false);
     }
   };
 
@@ -859,9 +873,10 @@ export default function AdminStudents() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-4 py-2 bg-[#2563EB] text-white rounded-lg font-medium hover:bg-[#1D4ED8]"
+                  disabled={isCreating}
+                  className="flex-1 px-4 py-2 bg-[#2563EB] text-white rounded-lg font-medium hover:bg-[#1D4ED8] disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Create
+                  {isCreating ? "Creating..." : "Create"}
                 </button>
               </div>
             </form>
